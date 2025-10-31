@@ -1,0 +1,23 @@
+﻿@page "/register"
+
+<div style="max-width: 350px; margin: 60px auto; padding: 25px; border: 1px solid #ddd; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); background-color: #f9f9f9;">
+    <h3 style="text-align: center; color: #333; margin-bottom: 20px;">Register</h3>
+
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+        <label style="font-weight: 500;">User Id:</label>
+        <input type="text" @bind="userId" style="padding: 8px; border: 1px solid #ccc; border-radius: 6px;" />
+
+        <label style="font-weight: 500;">Password:</label>
+        <input type="password" @bind="password" style="padding: 8px; border: 1px solid #ccc; border-radius: 6px;" />
+
+        <label style="font-weight: 500;">Retype Password:</label>
+        <input type="password" @bind="retypePassword" style="padding: 8px; border: 1px solid #ccc; border-radius: 6px;" />
+
+        <p style="color: red; text-align: center;">@ErrorMessage</p>
+
+        <button class="btn btn-primary" @onclick="RegisterAsync"
+                style="padding: 8px 16px; background-color: #007bff; color: white; border: none; border-radius: 6px; cursor: pointer;">
+            Register
+        </button>
+    </div>
+</div>

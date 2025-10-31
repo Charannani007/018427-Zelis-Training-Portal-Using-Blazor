@@ -1,0 +1,56 @@
+﻿@page "/technologies"
+@inject HttpClient Http
+
+<h2 class="text-primary">Technology Catalog</h2>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <a class="btn btn-success" href="/technologies/create">
+        <i class="bi bi-plus-circle"></i> Create New
+    </a>
+</div>
+
+@if (Technologies == null)
+{
+    <p><em>Loading..........</em></p>
+}
+else
+{
+    <div class="table-responsive shadow-sm rounded">
+        <table class="table table-hover table-bordered align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>TechnologyId</th>
+                    <th>TechName</th>
+                    <th>TechLevel</th>
+                    <th>Duration</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var tech in Technologies)
+                {
+                    <tr>
+                        <td>@tech.TechnologyId</td>
+                        <td>@tech.TechName</td>
+                        <td>@tech.TechLevel</td>
+                        <td>@tech.Duration</td>
+                        <td class="text-center">
+                            <a class="btn btn-sm btn-warning me-1" href="/technologies/edit/@tech.TechnologyId">
+                                <i class="bi bi-pencil-square"></i> Edit
+                            </a>
+                            <a class="btn btn-sm btn-info me-1" href="/technologies/details/@tech.TechnologyId">
+                                <i class="bi bi-info-circle"></i> Details
+                            </a>
+                            <a class="btn btn-sm btn-danger me-1" href="/technologies/delete/@tech.TechnologyId">
+                                <i class="bi bi-trash"></i> Delete
+                            </a>
+                            <a class="btn btn-sm btn-secondary" href="/technologies/level/@tech.TechLevel">
+                                <i class="bi bi-bar-chart-line"></i> Level
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

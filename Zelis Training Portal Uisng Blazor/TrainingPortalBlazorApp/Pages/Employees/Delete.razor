@@ -1,0 +1,49 @@
+﻿@page "/employees/delete/{eid:int}"
+
+<h3 class="text-center text-danger mt-3 mb-4">Delete Employee</h3>
+
+@if (Employee == null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <div class="container mt-4">
+        <div class="card shadow-sm border-danger">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0">Confirm Deletion</h4>
+            </div>
+
+            <div class="card-body">
+                <h5 class="text-danger mb-3">Are you sure you want to delete this employee?</h5>
+
+                <dl class="row mb-0">
+                    <dt class="col-sm-3">Employee ID</dt>
+                    <dd class="col-sm-9">@Employee.EmpId</dd>
+
+                    <dt class="col-sm-3">Employee Name</dt>
+                    <dd class="col-sm-9">@Employee.EmpName</dd>
+
+                    <dt class="col-sm-3">Designation</dt>
+                    <dd class="col-sm-9">@Employee.Designation</dd>
+
+                    <dt class="col-sm-3">Email</dt>
+                    <dd class="col-sm-9">@Employee.Email</dd>
+
+                    <dt class="col-sm-3">Phone</dt>
+                    <dd class="col-sm-9">@Employee.Phone</dd>
+                </dl>
+            </div>
+
+            <div class="card-footer d-flex justify-content-between">
+                <button class="btn btn-danger" @onclick="DeleteEmployee">
+                    <i class="bi bi-trash"></i> Delete
+                </button>
+
+                <a href="/employees" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left-circle"></i> Back to List
+                </a>
+            </div>
+        </div>
+    </div>
+}

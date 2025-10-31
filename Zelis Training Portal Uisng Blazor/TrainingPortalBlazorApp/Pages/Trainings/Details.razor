@@ -1,0 +1,44 @@
+﻿@page "/trainings/details/{TId:int}"
+
+<h3 class="text-center text-info mt-3 mb-4">Training Details</h3>
+
+@if (training == null)
+{
+    <p><em>Loading.......</em></p>
+}
+else
+{
+    <div class="container mt-4">
+        <div class="card shadow-sm border-info">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">Training Details</h4>
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-3">Training ID</dt>
+                    <dd class="col-sm-9">@training.TrainingId</dd>
+
+                    <dt class="col-sm-3">Trainer ID</dt>
+                    <dd class="col-sm-9">@training.TrainerId</dd>
+
+                    <dt class="col-sm-3">Technology ID</dt>
+                    <dd class="col-sm-9">@training.TechnologyId</dd>
+
+                    <dt class="col-sm-3">Start Date</dt>
+                    <dd class="col-sm-9">@training.StartDate</dd>
+
+                    <dt class="col-sm-3">End Date</dt>
+                    <dd class="col-sm-9">@training.EndDate</dd>
+                </dl>
+            </div>
+            <div class="card-footer d-flex justify-content-between">
+                <a href="/trainings/edit/@training.TrainingId" class="btn btn-info">
+                    <i class="bi bi-pencil-square"></i> Edit
+                </a>
+                <a href="/trainings" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left-circle"></i> Back to List
+                </a>
+            </div>
+        </div>
+    </div>
+}

@@ -1,0 +1,64 @@
+﻿@page "/trainings"
+@inject HttpClient Http
+
+<h2 class="text-primary">Training Directory</h2>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <a class="btn btn-success" href="/trainings/create">
+        <i class="bi bi-plus-circle"></i> Create New
+    </a>
+</div>
+
+@if (Trainings == null)
+{
+    <p><em>Loading.......</em></p>
+}
+else
+{
+    <div class="table-responsive shadow-sm rounded">
+        <table class="table table-hover table-bordered align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Training Id</th>
+                    <th>Trainer Id</th>
+                    <th>Technology Id</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var training in Trainings)
+                {
+                    <tr>
+                        <td>@training.TrainingId</td>
+                        <td>@training.TrainerId</td>
+                        <td>@training.TechnologyId</td>
+                        <td>@training.StartDate.ToShortDateString()</td>
+                        <td>@training.EndDate.ToShortDateString()</td>
+                        <td class="text-center">
+                            <a class="btn btn-sm btn-info me-1" href="/trainings/details/@training.TrainingId">
+                                <i class="bi bi-info-circle"></i> Details
+                            </a>
+                            <a class="btn btn-sm btn-warning me-1" href="/trainings/edit/@training.TrainingId">
+                                <i class="bi bi-pencil-square"></i> Edit
+                            </a>
+                            <a class="btn btn-sm btn-danger me-1" href="/trainings/delete/@training.TrainingId">
+                                <i class="bi bi-trash"></i> Delete
+                            </a>
+                            <a class="btn btn-sm btn-secondary me-1" href="/trainings/bytrainer/@training.TrainerId">
+                                <i class="bi bi-person-video2"></i> By Trainer
+                            </a>
+                            <a class="btn btn-sm btn-secondary me-1" href="/trainings/bytechnology/@training.TechnologyId">
+                                <i class="bi bi-cpu"></i> By Technology
+                            </a>
+                            <a class="btn btn-sm btn-secondary" href="/traineeindex/@training.TrainingId">
+                                <i class="bi bi-people"></i> Trainees
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

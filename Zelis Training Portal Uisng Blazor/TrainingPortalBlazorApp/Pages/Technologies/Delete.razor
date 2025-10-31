@@ -1,0 +1,32 @@
+﻿@page "/technologies/delete/{TId:int}"
+
+<h3>Technology Details</h3>
+
+@if (technology == null)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <table class="table">
+        <tr>
+            <th>Technology Id</th>
+            <td>@technology.TechnologyId</td>
+        </tr>
+        <tr>
+            <th>Technology Name</th>
+            <td>@technology.TechName</td>
+        </tr>
+        <tr>
+            <th>Level</th>
+            <td>@technology.TechLevel</td>
+        </tr>
+        <tr>
+            <th>Duration</th>
+            <td>@technology.Duration</td>
+        </tr>
+    </table>
+    <button class="btn btn-danger" @onclick="DeleteTechnology">Delete</button>
+    <a href="/technologies">Back to List</a>
+}
+

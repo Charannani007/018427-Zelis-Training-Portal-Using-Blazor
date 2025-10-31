@@ -1,0 +1,41 @@
+﻿@page "/technologies/details/{TId:int}"
+
+<h3 class="text-center text-info mt-3 mb-4">Technology Details</h3>
+
+@if (technology == null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <div class="container mt-4">
+        <div class="card shadow-sm border-info">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">Technology Details</h4>
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-3">Technology ID</dt>
+                    <dd class="col-sm-9">@technology.TechnologyId</dd>
+
+                    <dt class="col-sm-3">Technology Name</dt>
+                    <dd class="col-sm-9">@technology.TechName</dd>
+
+                    <dt class="col-sm-3">Level</dt>
+                    <dd class="col-sm-9">@technology.TechLevel</dd>
+
+                    <dt class="col-sm-3">Duration</dt>
+                    <dd class="col-sm-9">@technology.Duration</dd>
+                </dl>
+            </div>
+            <div class="card-footer d-flex justify-content-between">
+                <a href="/technologies/edit/@technology.TechnologyId" class="btn btn-info">
+                    <i class="bi bi-pencil-square"></i> Edit
+                </a>
+                <a href="/technologies" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left-circle"></i> Back to List
+                </a>
+            </div>
+        </div>
+    </div>
+}

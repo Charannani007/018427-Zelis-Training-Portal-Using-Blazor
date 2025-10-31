@@ -1,0 +1,61 @@
+﻿@page "/traineeindex/{TId:int}"
+@inject HttpClient Http
+
+<h2 class="text-primary">Trainees</h2>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <a class="btn btn-success" href="/traineecreate/@TId">
+        <i class="bi bi-plus-circle"></i> Add Trainee
+    </a>
+</div>
+
+@if (Trainees == null)
+{
+    <p><em>Loading.......</em></p>
+}
+else
+{
+    <div class="table-responsive shadow-sm rounded">
+        <table class="table table-hover table-bordered align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Training Id</th>
+                    <th>Employee Id</th>
+                    <th>Status</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var trainee in Trainees)
+                {
+                    <tr>
+                        <td>@trainee.TrainingId</td>
+                        <td>@trainee.EmpId</td>
+                        <td>@trainee.Status</td>
+                        <td class="text-center">
+                            <a class="btn btn-sm btn-info me-1" href="/trainee/details/@trainee.TrainingId/@trainee.EmpId">
+                                <i class="bi bi-info-circle"></i> Details
+                            </a>
+                            <a class="btn btn-sm btn-warning me-1" href="/trainee/edit/@trainee.TrainingId/@trainee.EmpId">
+                                <i class="bi bi-pencil-square"></i> Edit
+                            </a>
+                            <a class="btn btn-sm btn-danger me-1" href="/trainee/delete/@trainee.TrainingId/@trainee.EmpId">
+                                <i class="bi bi-trash"></i> Delete
+                            </a>
+                            <a class="btn btn-sm btn-secondary me-1" href="/trainee/ByStatus/@trainee.Status/@trainee.TrainingId">
+                                <i class="bi bi-filter-circle"></i> Status
+                            </a>
+                            <a class="btn btn-sm btn-secondary" href="/trainee/byemployee/@trainee.EmpId/@trainee.TrainingId">
+                                <i class="bi bi-person-badge"></i> Employee
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <a class="btn btn-outline-primary mt-3" href="/trainings">
+        <i class="bi bi-arrow-left-circle"></i> Back to Training
+    </a>
+}

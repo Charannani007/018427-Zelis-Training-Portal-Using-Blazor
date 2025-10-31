@@ -1,0 +1,72 @@
+﻿@page "/trainings/create"
+
+@using TrainingPortalBlazorApp.Models
+
+<div class="container mt-4">
+    <div class="card shadow-sm border-warning">
+        <div class="card-header bg-warning text-dark">
+            <h4 class="mb-0">Add New Training</h4>
+        </div>
+
+        <div class="card-body">
+            <EditForm Model="@training" OnValidSubmit="@SaveTraining">
+                <DataAnnotationsValidator />
+                <ValidationSummary class="text-danger mb-3" />
+
+                <div class="mb-3">
+                    <label for="TrainingId" class="form-label">Training ID</label>
+                    <InputNumber id="TrainingId" @bind-Value="training.TrainingId" class="form-control" />
+                    <ValidationMessage For="@(() => training.TrainingId)" class="text-danger" />
+                </div>
+
+                <div class="mb-3">
+                    <label for="Trainer" class="form-label">Trainer</label>
+                    <select id="Trainer" @bind="training.TrainerId" class="form-select">
+                        <option value="">-- Select Trainer --</option>
+                        @foreach (var t in TrainerList)
+                        {
+                            <option value="@t.TrainerId">@t.TrainerName (@t.TrainerId)</option>
+                        }
+                    </select>
+                    <ValidationMessage For="@(() => training.TrainerId)" class="text-danger" />
+                </div>
+
+                <div class="mb-3">
+                    <label for="Technology" class="form-label">Technology</label>
+                    <select id="Technology" @bind="training.TechnologyId" class="form-select">
+                        <option value="">-- Select Technology --</option>
+                        @foreach (var tech in TechnologyList)
+                        {
+                            <option value="@tech.TechnologyId">@tech.TechName (@tech.TechnologyId)</option>
+                        }
+                    </select>
+                    <ValidationMessage For="@(() => training.TechnologyId)" class="text-danger" />
+                </div>
+
+                <div class="mb-3">
+                    <label for="StartDate" class="form-label">Start Date</label>
+                    <InputDate id="StartDate" @bind-Value="training.StartDate" class="form-control" />
+                    <ValidationMessage For="@(() => training.StartDate)" class="text-danger" />
+                </div>
+
+                <div class="mb-3">
+                    <label for="EndDate" class="form-label">End Date</label>
+                    <InputDate id="EndDate" @bind-Value="training.EndDate" class="form-control" />
+                    <ValidationMessage For="@(() => training.EndDate)" class="text-danger" />
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <a href="/trainings" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left-circle"></i> Back to List
+                    </a>
+                    <button type="submit" class="btn btn-warning text-dark">
+                        <i class="bi bi-check-circle"></i> Create
+                    </button>
+                </div>
+            </EditForm>
+        </div>
+    </div>
+</div>
+
+
+
